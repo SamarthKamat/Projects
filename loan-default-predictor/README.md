@@ -3,6 +3,8 @@
 **What it does:** You enter a loan application. The app shows Low, Medium or High risk and the main reasons,
 and Gemini writes a short note in simple English.
 
+**Live app:** [loan-default-predictor-n6wp.onrender.com](https://loan-default-predictor-n6wp.onrender.com) (the first load can take about 30 seconds)
+
 **Tools:** Python, scikit-learn, Gemini API, Streamlit
 
 **Data:** [Home Credit Default Risk](https://www.kaggle.com/c/home-credit-default-risk) from Kaggle, main table only.

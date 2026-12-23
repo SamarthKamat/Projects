@@ -3,6 +3,8 @@
 **What it does:** You ask a business question in English. An AI agent writes the SQL, runs it, fixes its own
 errors, and answers in simple English.
 
+**Live app:** [ask-your-data-assistant.onrender.com](https://ask-your-data-assistant.onrender.com) (the first load can take about 30 seconds)
+
 **Tools:** Python, Gemini API, SQLite, Streamlit
 
 ![App screenshot](screenshot.png)
