@@ -1,0 +1,6 @@
+# Data is downloaded, not stored in GitHub
+data/*.csv
+!data/states.csv
+*.db
+__pycache__/
+.env

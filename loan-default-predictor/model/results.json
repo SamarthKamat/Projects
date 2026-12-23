@@ -1,0 +1,18 @@
+{
+  "applications": 252137,
+  "default_rate": 0.087,
+  "validation_auc": {
+    "Logistic regression": 0.732,
+    "Random forest": 0.732
+  },
+  "test_auc": 0.731,
+  "test_recall_high_band": 0.47,
+  "test_precision_high_band": 0.204,
+  "test_accuracy_high_band": 0.795,
+  "accuracy_if_we_approve_everyone": 0.913,
+  "test_default_rate_by_band": {
+    "Low": 0.035,
+    "Medium": 0.095,
+    "High": 0.204
+  }
+}

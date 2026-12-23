@@ -1,0 +1,31 @@
+question,correct,errors_hit,agent_sql,answer
+How many orders are there in total?,True,0,SELECT COUNT(*) FROM orders;,"There are 96,203 orders in total."
+What percentage of orders were late?,True,0,"SELECT ROUND(SUM(CASE WHEN delivery_status = 'Late' THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 2) AS percentage_late FROM orders;",6.79%
+What is the average review score of late orders?,True,0,SELECT AVG(review_score) FROM orders WHERE delivery_status = 'Late' AND review_score IS NOT NULL;,The average review score of late orders is 2.27.
+What is the average review score of orders that arrived on time?,True,0,SELECT AVG(review_score) FROM orders WHERE delivery_status = 'On time' AND review_score IS NOT NULL;,The average review score of orders that arrived on time is 4.291361.
+What were total sales in 2017?,True,0,"SELECT SUM(order_value) AS total_sales_2017 FROM orders WHERE strftime('%Y', order_date) = '2017';","Total sales in 2017 were R$ 5,962,605.71."
+Which state has the most orders?,True,0,"SELECT s.state_name FROM orders o JOIN states s ON o.state_code = s.state_code GROUP BY s.state_code, s.state_name ORDER BY COUNT(o.order_id) DESC LIMIT 1;",São Paulo
+How many orders came from Rio de Janeiro?,True,0,SELECT count(*) FROM orders o JOIN states s ON o.state_code = s.state_code WHERE s.state_name = 'Rio de Janeiro';,"12,310"
+What percentage of orders from Bahia were late?,True,0,"SELECT ROUND(100.0 * SUM(CASE WHEN o.delivery_status = 'Late' THEN 1 ELSE 0 END) / COUNT(*), 2) AS percentage_late FROM orders o JOIN states s ON o.state_code = s.state_code WHERE s.state_name = 'Bahia';",12.17
+Which region has the highest total sales?,True,0,SELECT s.region FROM orders o JOIN states s ON o.state_code = s.state_code GROUP BY s.region ORDER BY SUM(o.order_value) DESC LIMIT 1;,The region with the highest total sales is the Southeast.
+Which region has the longest average delivery time?,True,0,SELECT s.region FROM orders o JOIN states s ON o.state_code = s.state_code GROUP BY s.region ORDER BY AVG(o.delivery_days) DESC LIMIT 1;,North
+Which month had the highest percentage of late orders? Show it as YYYY-MM.,True,0,"SELECT strftime('%Y-%m', order_date) AS order_month FROM orders GROUP BY order_month ORDER BY SUM(CASE WHEN delivery_status = 'Late' THEN 1 ELSE 0 END) * 100.0 / COUNT(*) DESC LIMIT 1;",2018-03
+How many orders were placed in November 2017?,True,0,SELECT count(*) FROM orders WHERE order_date >= '2017-11-01' AND order_date <= '2017-11-30';,There were 7288 orders placed in November 2017.
+What is the average order value in São Paulo?,True,0,SELECT avg(o.order_value) FROM orders o JOIN states s ON o.state_code = s.state_code WHERE s.state_name = 'São Paulo';,R$ 125.11
+How many orders have no review?,True,0,SELECT COUNT(*) FROM orders WHERE review_score IS NULL OR review_score = '',There are 643 orders with no review.
+What was the highest order value?,True,0,SELECT MAX(order_value) FROM orders;,13440.0
+"Among states with at least 1000 orders, which has the highest percentage of late orders?",True,0,"SELECT s.state_name FROM orders o JOIN states s ON o.state_code = s.state_code GROUP BY s.state_code, s.state_name HAVING COUNT(o.order_id) >= 1000 ORDER BY AVG(CASE WHEN o.delivery_status = 'Late' THEN 100.0 ELSE 0.0 END) DESC LIMIT 1;",Ceará
+How many orders took more than 30 days to be delivered?,True,0,SELECT count(*) FROM orders WHERE delivery_days > 30;,4247 orders took more than 30 days to be delivered.
+"For late orders, how many days after the promised date did they arrive on average?",True,0,SELECT AVG(julianday(delivered_date) - julianday(promised_date)) FROM orders WHERE delivery_status = 'Late';,"On average, late orders arrived 10.62 days after the promised date."
+What is the profit margin?,True,0,,This data cannot answer that question.
+Which product category sells the most?,True,0,,This data cannot answer that question.
+Which state has the lowest average review score among states with at least 1000 orders?,True,0,"SELECT s.state_name FROM orders o JOIN states s ON o.state_code = s.state_code WHERE o.review_score != '' AND o.review_score IS NOT NULL GROUP BY s.state_code, s.state_name HAVING COUNT(o.order_id) >= 1000 ORDER BY AVG(CAST(o.review_score AS REAL)) ASC LIMIT 1;",Bahia
+How many late orders were there in March 2018?,True,0,SELECT count(*) FROM orders WHERE delivery_status = 'Late' AND order_date >= '2018-03-01' AND order_date <= '2018-03-31';,There were 1328 late orders in March 2018.
+What is the average delivery time in days for orders in the South region?,True,0,SELECT AVG(o.delivery_days) FROM orders o JOIN states s ON o.state_code = s.state_code WHERE s.region = 'South';,The average delivery time for orders in the South region is 13.97 days.
+How many states are in the Northeast region?,True,0,SELECT count(state_code) FROM states WHERE region = 'Northeast',There are 9 states in the Northeast region.
+What percentage of reviewed orders got a score of 5?,True,0,"SELECT ROUND(SUM(CASE WHEN review_score = 5 THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 2) AS percentage_score_5 FROM orders WHERE review_score IS NOT NULL AND review_score != '';",59.18%
+Which month had the highest total sales? Show it as YYYY-MM.,True,0,"SELECT strftime('%Y-%m', order_date) AS order_month FROM orders GROUP BY order_month ORDER BY SUM(order_value) DESC LIMIT 1;",2017-11
+How many late orders still got a review score of 5?,True,0,SELECT count(*) FROM orders WHERE delivery_status = 'Late' AND review_score = 5;,There are 1055 late orders that still received a review score of 5.
+"What share of all late orders came from São Paulo, in percent?",True,0,"SELECT ROUND( 100.0 * SUM(CASE WHEN s.state_name = 'São Paulo' THEN 1 ELSE 0 END) / COUNT(*), 2 ) AS share_from_sao_paulo_pct FROM orders o JOIN states s ON o.state_code = s.state_code WHERE o.delivery_status = 'Late';",27.82%
+How many orders were worth more than 1000 Brazilian Real?,True,0,SELECT count(*) FROM orders WHERE order_value > 1000;,There were 904 orders worth more than 1000 Brazilian Real.
+How many customers are women?,True,0,,This data cannot answer that question.

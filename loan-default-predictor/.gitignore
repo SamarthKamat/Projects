@@ -1,0 +1,4 @@
+# Data is downloaded, not stored in GitHub
+data/
+__pycache__/
+.env

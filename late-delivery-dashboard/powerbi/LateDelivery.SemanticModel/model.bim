@@ -1,0 +1,148 @@
+{
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "orders_clean",
+        "columns": [
+          {
+            "name": "order_id",
+            "dataType": "string",
+            "sourceColumn": "order_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "order_date",
+            "dataType": "dateTime",
+            "sourceColumn": "order_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "delivered_date",
+            "dataType": "dateTime",
+            "sourceColumn": "delivered_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "promised_date",
+            "dataType": "dateTime",
+            "sourceColumn": "promised_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd"
+          },
+          {
+            "name": "state_code",
+            "dataType": "string",
+            "sourceColumn": "state_code",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "order_value",
+            "dataType": "double",
+            "sourceColumn": "order_value",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "review_score",
+            "dataType": "double",
+            "sourceColumn": "review_score",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "delivery_days",
+            "dataType": "int64",
+            "sourceColumn": "delivery_days",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "delivery_status",
+            "dataType": "string",
+            "sourceColumn": "delivery_status",
+            "summarizeBy": "none"
+          },
+          {
+            "type": "calculated",
+            "name": "Month",
+            "dataType": "string",
+            "isDataTypeInferred": true,
+            "expression": "FORMAT(orders_clean[order_date], \"YYYY-MM\")",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "orders_clean",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFile), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    BlankReviews = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"review_score\"}),",
+                "    Types = Table.TransformColumnTypes(BlankReviews, {{\"order_id\", type text}, {\"order_date\", type date}, {\"delivered_date\", type date}, {\"promised_date\", type date}, {\"state_code\", type text}, {\"order_value\", type number}, {\"review_score\", type number}, {\"delivery_days\", Int64.Type}, {\"delivery_status\", type text}}, \"en-US\")",
+                "in",
+                "    Types"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Orders",
+            "expression": "COUNTROWS(orders_clean)",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Late Orders",
+            "expression": "CALCULATE([Total Orders], orders_clean[delivery_status] = \"Late\")",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Late %",
+            "expression": "DIVIDE([Late Orders], [Total Orders])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Average Rating",
+            "expression": "AVERAGE(orders_clean[review_score])",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Bad Review %",
+            "expression": [
+              "DIVIDE(",
+              "    CALCULATE(COUNT(orders_clean[review_score]), orders_clean[review_score] <= 2),",
+              "    COUNT(orders_clean[review_score])",
+              ")"
+            ],
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Total Sales",
+            "expression": "SUM(orders_clean[order_value])",
+            "formatString": "#,0"
+          }
+        ]
+      }
+    ],
+    "expressions": [
+      {
+        "name": "DataFile",
+        "kind": "m",
+        "expression": "\"C:\\Projects\\orders_clean.csv\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}

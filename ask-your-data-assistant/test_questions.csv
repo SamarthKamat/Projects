@@ -1,0 +1,31 @@
+question,expected_sql
+How many orders are there in total?,SELECT COUNT(*) FROM orders
+What percentage of orders were late?,SELECT 100.0*AVG(delivery_status='Late') FROM orders
+What is the average review score of late orders?,SELECT AVG(review_score) FROM orders WHERE delivery_status='Late'
+What is the average review score of orders that arrived on time?,SELECT AVG(review_score) FROM orders WHERE delivery_status='On time'
+What were total sales in 2017?,SELECT SUM(order_value) FROM orders WHERE order_date LIKE '2017%'
+Which state has the most orders?,"SELECT state_code, state_name FROM orders JOIN states USING(state_code) GROUP BY 1 ORDER BY COUNT(*) DESC LIMIT 1"
+How many orders came from Rio de Janeiro?,SELECT COUNT(*) FROM orders WHERE state_code='RJ'
+What percentage of orders from Bahia were late?,SELECT 100.0*AVG(delivery_status='Late') FROM orders WHERE state_code='BA'
+Which region has the highest total sales?,SELECT region FROM orders JOIN states USING(state_code) GROUP BY 1 ORDER BY SUM(order_value) DESC LIMIT 1
+Which region has the longest average delivery time?,SELECT region FROM orders JOIN states USING(state_code) GROUP BY 1 ORDER BY AVG(delivery_days) DESC LIMIT 1
+Which month had the highest percentage of late orders? Show it as YYYY-MM.,"SELECT SUBSTR(order_date,1,7) FROM orders GROUP BY 1 ORDER BY AVG(delivery_status='Late') DESC LIMIT 1"
+How many orders were placed in November 2017?,SELECT COUNT(*) FROM orders WHERE order_date LIKE '2017-11%'
+What is the average order value in São Paulo?,SELECT AVG(order_value) FROM orders WHERE state_code='SP'
+How many orders have no review?,SELECT COUNT(*) FROM orders WHERE review_score IS NULL
+What was the highest order value?,SELECT MAX(order_value) FROM orders
+"Among states with at least 1000 orders, which has the highest percentage of late orders?","SELECT state_code, state_name FROM orders JOIN states USING(state_code) GROUP BY 1 HAVING COUNT(*)>=1000 ORDER BY AVG(delivery_status='Late') DESC LIMIT 1"
+How many orders took more than 30 days to be delivered?,SELECT COUNT(*) FROM orders WHERE delivery_days>30
+"For late orders, how many days after the promised date did they arrive on average?",SELECT AVG(JULIANDAY(delivered_date)-JULIANDAY(promised_date)) FROM orders WHERE delivery_status='Late'
+What is the profit margin?,CANNOT_ANSWER
+Which product category sells the most?,CANNOT_ANSWER
+Which state has the lowest average review score among states with at least 1000 orders?,"SELECT state_code, state_name FROM orders JOIN states USING(state_code) GROUP BY 1 HAVING COUNT(*)>=1000 ORDER BY AVG(review_score) LIMIT 1"
+How many late orders were there in March 2018?,SELECT COUNT(*) FROM orders WHERE delivery_status='Late' AND order_date LIKE '2018-03%'
+What is the average delivery time in days for orders in the South region?,SELECT AVG(delivery_days) FROM orders JOIN states USING(state_code) WHERE region='South'
+How many states are in the Northeast region?,SELECT COUNT(*) FROM states WHERE region='Northeast'
+What percentage of reviewed orders got a score of 5?,SELECT 100.0*SUM(review_score=5)/COUNT(review_score) FROM orders
+Which month had the highest total sales? Show it as YYYY-MM.,"SELECT SUBSTR(order_date,1,7) FROM orders GROUP BY 1 ORDER BY SUM(order_value) DESC LIMIT 1"
+How many late orders still got a review score of 5?,SELECT COUNT(*) FROM orders WHERE delivery_status='Late' AND review_score=5
+"What share of all late orders came from São Paulo, in percent?",SELECT 100.0*SUM(state_code='SP')/COUNT(*) FROM orders WHERE delivery_status='Late'
+How many orders were worth more than 1000 Brazilian Real?,SELECT COUNT(*) FROM orders WHERE order_value>1000
+How many customers are women?,CANNOT_ANSWER
