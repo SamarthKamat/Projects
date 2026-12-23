@@ -3,10 +3,13 @@ import streamlit as st
 
 from agent import ask
 
+# Remember answers, so repeated questions do not call Gemini again
+ask = st.cache_data(ask, max_entries=200, show_spinner=False)
+
 st.title("Ask Your Data Assistant")
 st.caption("Ask about 96,203 online orders from Brazil, January 2017 to August 2018.")
 
-question = st.text_input("Your question", placeholder="Which state has the most late orders?")
+question = st.text_input("Your question", placeholder="Which state has the most late orders?", max_chars=300)
 
 if question:
     try:

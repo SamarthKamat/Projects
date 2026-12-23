@@ -1,5 +1,6 @@
 """The agent: writes SQL, runs it, fixes its own errors, then explains the answer."""
 import sqlite3
+import time
 from pathlib import Path
 
 import pandas as pd
@@ -8,6 +9,7 @@ from gemini import ask_gemini
 
 DATABASE = Path(__file__).parent / "olist.db"
 MAX_TRIES = 3
+MAX_SECONDS = 10
 
 TABLES = """
 Table orders (one row per delivered order, January 2017 to August 2018):
@@ -45,6 +47,9 @@ def run_sql(sql):
     if not sql.lower().startswith(("select", "with")):
         raise ValueError("Only SELECT queries are allowed.")
     db = sqlite3.connect(f"{DATABASE.as_uri()}?mode=ro", uri=True)
+    # Stop any query that runs longer than MAX_SECONDS
+    deadline = time.time() + MAX_SECONDS
+    db.set_progress_handler(lambda: time.time() > deadline, 100_000)
     try:
         return pd.read_sql(sql, db)
     finally:

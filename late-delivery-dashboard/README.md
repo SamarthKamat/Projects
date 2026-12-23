@@ -29,9 +29,7 @@ Based on 96,203 delivered orders, January 2017 to August 2018.
 
 ## Run the SQL
 
-1. Download the dataset from Kaggle and put these 4 files in a folder called `data`:
-   `olist_orders_dataset.csv`, `olist_customers_dataset.csv`,
-   `olist_order_items_dataset.csv`, `olist_order_reviews_dataset.csv`
+1. Run `python download_data.py` to get the 4 CSV files, or download them from Kaggle into a folder called `data`.
 2. Run `pip install pandas`, then `python run_sql.py`.
 
 This creates `data/orders_clean.csv` and prints the answers.
